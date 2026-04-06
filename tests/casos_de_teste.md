@@ -93,8 +93,6 @@ console.log(text);
 | 1 | Linha completa fora do bloco (inclui código inline preservado) | `` *Conversão obrigatória fora dos blocos* — `npm install` antes de rodar. `` | **Conversão obrigatória fora dos blocos** — `npm install` antes de rodar. |
 | 2 | Bloco `javascript` | inalterado | inalterado |
 
-Checkpoint: fim da etapa de conversão/segurança.
-
 ### 2.2 - Cola de texto renderizado (Markdown preview)
 
 Objetivo: verificar que o Pestto não injeta tags HTML e que o texto plain do clipboard é usado corretamente.
@@ -115,6 +113,8 @@ Objetivo: verificar que o Pestto não injeta tags HTML e que o texto plain do cl
 **Esperado:**
 - O texto aparece como `negrito e itálico` — sem asteriscos e sem tags HTML (`<strong>`, `<b>`).
 - Nenhuma conversão de Markdown é realizada (o clipboard `text/plain` não contém marcadores).
+
+Checkpoint: fim da etapa de conversão/segurança.
 
 [↑ Índice](#índice)
 
