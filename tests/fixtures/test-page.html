@@ -23,6 +23,20 @@
         padding: 1rem 1.5rem;
         border-radius: 4px;
       }
+      .copy-area {
+        margin-top: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      #copy-btn {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      #copy-status {
+        font-size: 0.9rem;
+      }
     </style>
   </head>
   <body>
@@ -36,11 +50,8 @@
           <code>file:///…/tests/fixtures/test-page.html</code>.
         </li>
         <li>
-          Selecione com o cursor
-          <strong>todo o conteúdo dentro da caixa azul</strong> abaixo (texto +
-          imagem).
+          Clique no botão <strong>"Copiar para o clipboard"</strong> abaixo.
         </li>
-        <li>Copie com <kbd>Ctrl+C</kbd>.</li>
         <li>Cole no composer do WhatsApp Web (<kbd>Ctrl+V</kbd>).</li>
         <li>
           Verifique o resultado esperado descrito em
@@ -52,11 +63,62 @@
     <div class="test-content">
       <p>Texto com **negrito** e *itálico* para conversão pelo Pestto.</p>
       <img
+        id="test-icon"
         src="../../src/icons/icon-48.png"
         alt="Ícone Pestto 48px"
         width="48"
         height="48"
       />
     </div>
+
+    <div class="copy-area">
+      <button id="copy-btn">📋 Copiar para o clipboard (imagem + texto)</button>
+      <span id="copy-status"></span>
+    </div>
+
+    <script>
+      document
+        .getElementById('copy-btn')
+        .addEventListener('click', async () => {
+          const status = document.getElementById('copy-status');
+          status.textContent = '';
+
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = 48;
+            canvas.height = 48;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#4caf50';
+            ctx.fillRect(0, 0, 48, 48);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('P', 24, 26);
+
+            const imageBlob = await new Promise((resolve) =>
+              canvas.toBlob(resolve, 'image/png')
+            );
+            const textBlob = new Blob(
+              ['Texto com **negrito** e *itálico* para conversão pelo Pestto.'],
+              { type: 'text/plain' }
+            );
+
+            await navigator.clipboard.write([
+              new ClipboardItem({
+                'image/png': imageBlob,
+                'text/plain': textBlob,
+              }),
+            ]);
+
+            status.style.color = 'green';
+            status.textContent =
+              '✅ Clipboard pronto — cole no WhatsApp (Ctrl+V).';
+          } catch (err) {
+            status.style.color = 'red';
+            status.textContent = `❌ Erro: ${err.message}`;
+          }
+        });
+    </script>
   </body>
 </html>

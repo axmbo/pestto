@@ -210,16 +210,21 @@ Objetivo: validar que o Pestto só intervém quando deve, sem quebrar o fluxo na
 
 ### 4.5 - Cola de imagem com texto simultâneos[^3]
 
-> **Pré-condição:** abrir `tests/fixtures/test-page.html` no Chrome via `file:///` (ex.: `file:///home/<usuário>/Dev/pestto/tests/fixtures/test-page.html`). A página contém texto formatado e uma imagem prontos para seleção.
+> **Pré-condição:** abrir `tests/fixtures/test-page.html` no Chrome via `file:///` (ex.: `file:///home/<usuário>/Dev/pestto/tests/fixtures/test-page.html`). A página contém um botão que coloca imagem + texto no clipboard via Clipboard API.
 
-1. Na página `tests/fixtures/test-page.html`, selecionar com o cursor todo o conteúdo dentro da caixa azul tracejada (inclui o parágrafo com **negrito** e a imagem do ícone).
-2. Copiar (Ctrl+C).
-3. Colar no composer do WhatsApp.
+> **Por que o botão?** Selecionar texto + imagem numa página e usar Ctrl+C não coloca um `File` real no clipboard — a imagem fica embutida no `text/html`. O botão usa `navigator.clipboard.write()` com um `ClipboardItem` contendo `image/png` e `text/plain` separados, reproduzindo fielmente o cenário que o Pestto precisa tratar.
+
+1. Na página `tests/fixtures/test-page.html`, clicar no botão **"Copiar para o clipboard (imagem + texto)"**.
+2. Aguardar a mensagem de confirmação "✅ Clipboard pronto".
+3. Colar no composer do WhatsApp (Ctrl+V).
+
+> **Verificação do fixture (opcional):** ao colar num editor externo (ex.: Google Docs) ou num WhatsApp **sem** o Pestto, apenas a imagem deve aparecer — sem texto. Isso confirma que o clipboard contém um `File` real. Se também aparecer texto, o fixture não está gerando o cenário correto.
 
 **Esperado:**
-- O preview da imagem aparece no composer.
-- O texto da seleção aparece como `Texto com *negrito* e _itálico_ para conversão pelo Pestto.` — marcadores convertidos para sintaxe WhatsApp.
+- O preview da imagem aparece no composer (mesmo comportamento de sem o Pestto).
 - Nenhum travamento, perda de dados ou mensagem de erro visível.
+
+> **Nota:** o WhatsApp Web tem fluxos separados para paste de imagem e de texto — ao receber os dois tipos, sempre prioriza a imagem e abre o modal de legenda. O texto do clipboard não é inserido automaticamente. O objetivo deste teste é verificar que o Pestto **não quebra** o paste de imagem, ou seja, que o `File` não é descartado ao ser interceptado.
 
 ### 4.6 - Cola fora do composer (elemento não editável)
 
@@ -316,6 +321,6 @@ Produto: **São Paulo** e _açúcar_ 😊.
 
 [^2]: Ao copiar uma bolha de conversa, o WhatsApp adiciona o tipo MIME `application/whatsapp` ao clipboard. O Pestto detecta esse tipo e aborta a conversão, devolvendo o controle ao WhatsApp. Sem essa proteção, `*mundo*` (negrito nativo do WhatsApp) seria convertido para `_mundo_` (itálico Markdown), alterando o significado da formatação.
 
-[^3]: Ao selecionar conteúdo rico em uma página, o clipboard recebe simultaneamente um item `file` (imagem) e itens `text/plain`/`text/html`. O `content.js` deve preservar ambos no evento sintético — o arquivo via `dataTransfer.items.add(file)` e o texto convertido via `setData`.
+[^3]: Quando o clipboard contém simultaneamente um `File` (imagem) e `text/plain`, o WhatsApp Web prioriza o arquivo e abre o modal de preview, ignorando o texto. O objetivo do Pestto aqui é não descartar o `File` ao interceptar o evento — o `content.js` preserva itens `kind='file'` via `dataTransfer.items.add(file)` ao construir o evento sintético.
 
 [^4]: Caso não implementado — ver [issue #18](https://github.com/axmbo/pestto/issues/18). No estado atual, `2*3 + 4*2` é renderizado pelo WhatsApp como texto normal, diferente do esperado.
