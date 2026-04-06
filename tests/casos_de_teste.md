@@ -232,9 +232,11 @@ Objetivo: validar que o Pestto só intervém quando deve, sem quebrar o fluxo na
 2. Clicar em uma bolha de mensagem na área da conversa (fora do campo de entrada) para tirar o foco do composer.
 3. Colar (Ctrl+V).
 
-**Esperado:**
-- Nada é inserido — o navegador não executa paste fora de campos editáveis.
+**Esperado (corrigido):**
+- O texto é colado inalterado no composer (comportamento idêntico com ou sem o Pestto).
 - Nenhum erro visível, travamento ou artefato de texto.
+
+**Nota:** O Pestto detecta foco/target não editável e não intercepta nesses casos; portanto o comportamento do paste permanece idêntico com ou sem a extensão.
 
 Checkpoint: se os **seis** casos passarem, as regras de bypass estão funcionais.
 
