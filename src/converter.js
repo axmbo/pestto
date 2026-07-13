@@ -44,10 +44,26 @@ function markdownToWhatsApp(text) {
     '\x05$1\x06'
   );
 
-  // Restaura os tokens para as marcações definitivas reconhecidas pelo WhatsApp
-  processedText = processedText.replace(/\x01/g, '*').replace(/\x02/g, '*');
-  processedText = processedText.replace(/\x03/g, '_').replace(/\x04/g, '_');
-  processedText = processedText.replace(/\x05/g, '~').replace(/\x06/g, '~');
+  // Restaura os tokens para as marcações definitivas reconhecidas pelo WhatsApp,
+  // inserindo U+FEFF (Zero Width No-Break Space) quando houver caracteres alfanuméricos
+  // colados nas bordas, para que o WhatsApp reconheça a formatação corretamente (Issue #18).
+  processedText = processedText
+    .replace(/(?<=[\p{L}\p{N}])\x01/gu, '\uFEFF*')
+    .replace(/\x01/g, '*')
+    .replace(/\x02(?=[\p{L}\p{N}])/gu, '*\uFEFF')
+    .replace(/\x02/g, '*');
+
+  processedText = processedText
+    .replace(/(?<=[\p{L}\p{N}])\x03/gu, '\uFEFF_')
+    .replace(/\x03/g, '_')
+    .replace(/\x04(?=[\p{L}\p{N}])/gu, '_\uFEFF')
+    .replace(/\x04/g, '_');
+
+  processedText = processedText
+    .replace(/(?<=[\p{L}\p{N}])\x05/gu, '\uFEFF~')
+    .replace(/\x05/g, '~')
+    .replace(/\x06(?=[\p{L}\p{N}])/gu, '~\uFEFF')
+    .replace(/\x06/g, '~');
 
   // 4. RESTAURAR CÓDIGO INLINE
   const inlineRegex = new RegExp(`${INLINE_TOKEN}(\\d+)__`, 'g');
