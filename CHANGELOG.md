@@ -6,6 +6,14 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Nao Lancado]
 
+### Adicionado
+
+- Testes de regressão para formatação de negrito, itálico e tachado em expressões com caracteres alfanuméricos contíguos (`2**3 + 4**2`) (#18).
+
+### Corrigido
+
+- Inserção do caractere invisível `U+FEFF` (ZWNBSP) nas bordas de tokens de formatação contíguos a caracteres alfanuméricos, garantindo a correta renderização no WhatsApp sem exibir asteriscos ou marcadores soltos (#18).
+
 ## [0.4.3] - 2026-07-12
 
 ### Adicionado

@@ -50,7 +50,7 @@ Seguindo princípios estritos de segurança e privacidade:
 
 A lógica de conversão é isolada do navegador e coberta por testes automatizados utilizando [Vitest](https://vitest.dev/). As suítes de teste estão localizadas na pasta `tests/`.
 
-Atualmente, o projeto possui **25 testes unitários** que garantem a integridade da conversão e dos scripts de build.
+Atualmente, o projeto possui **28 testes unitários** que garantem a integridade da conversão e dos scripts de build.
 
 Para rodar os testes localmente:
 
