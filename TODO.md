@@ -12,10 +12,10 @@ Quando for iniciar qualquer tarefa abaixo, lembre-se das regras do repositório 
 
 ## 🚀 Backlog Priorizado
 
-### 1. [ ] Atualização e Alinhamento do `README.md`
+### 1. [x] Atualização e Alinhamento do `README.md`
 
-- [ ] **Contagem de Testes:** Corrigir a menção no `README.md` de _"22 testes unitários"_ para a quantidade real atual (**25 testes unitários** rodando e aprovados no Vitest).
-- [ ] **Exemplos de Versão:** Atualizar os exemplos da seção de versionamento de SemVer (`0.3.0-rc.4` / `0.3.0`) para usar `0.4.3` como referência.
+- [x] **Contagem de Testes:** Corrigir a menção no `README.md` de _"22 testes unitários"_ para a quantidade real atual (**25 testes unitários** rodando e aprovados no Vitest).
+- [x] **Exemplos de Versão:** Atualizar os exemplos da seção de versionamento de SemVer (`0.3.0-rc.4` / `0.3.0`) para usar `0.4.3` como referência.
 
 ---
 
