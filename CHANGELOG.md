@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Nao Lancado]
 
+## [0.4.3] - 2026-07-12
+
 ### Adicionado
 
 - Atualizar Ação De Criação De Pr Para Versão 8 E Ajustar Token.
@@ -150,7 +152,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Nome do ZIP e fluxo de build.
 - Geracao de `version.js` no pipeline.
 
-[Nao Lancado]: https://github.com/axmbo/pestto/compare/v0.4.2...HEAD
+[Nao Lancado]: https://github.com/axmbo/pestto/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/axmbo/pestto/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/axmbo/pestto/compare/v0.3.0-rc.5...v0.4.2
 [0.3.0-rc.5]: https://github.com/axmbo/pestto/compare/v0.3.0-rc.4...v0.3.0-rc.5
 [0.3.0-rc.4]: https://github.com/axmbo/pestto/compare/v0.3.0-rc.3...v0.3.0-rc.4

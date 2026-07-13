@@ -41,7 +41,7 @@ Copie o bloco abaixo para uma nova versao:
 - _Notas operacionais de release/rollout, se houver._
 ```
 
-## [0.4.3] - 2026-03-31 (Planejada)
+## [0.4.3] - 2026-07-12
 
 ### Resumo
 
