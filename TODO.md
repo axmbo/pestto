@@ -26,8 +26,8 @@ Quando for iniciar qualquer tarefa abaixo, lembre-se das regras do repositório 
 
 ---
 
-### 3. [ ] Expansão da Cobertura de Testes (`src/content.js`)
+### 3. [x] Expansão da Cobertura de Testes (`src/content.js`)
 
-- [ ] **Objetivo:** Adicionar mais testes unitários na suíte `tests/content.test.js` para simular cenários de intercessão do DOM e proteger contra regressão:
-  - [ ] Teste para colagem de itens mistos (`kind='file'` acompanhado ou não de texto - ver nota de passthrough de imagens).
-  - [ ] Teste para verificação de bloqueio ao colar na barra lateral (`#side`) e em elementos não editáveis.
+- [x] **Objetivo:** Adicionar mais testes unitários na suíte `tests/content.test.js` para simular cenários de intercessão do DOM e proteger contra regressão:
+  - [x] Teste para colagem de itens mistos (`kind='file'` acompanhado ou não de texto - ver nota de passthrough de imagens).
+  - [x] Teste para verificação de bloqueio ao colar na barra lateral (`#side`) e em elementos não editáveis.

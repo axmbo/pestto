@@ -109,7 +109,7 @@ O pipeline automatiza a garantia de qualidade e o processo de publicação.
 1.  Roda `lint-staged` (ESLint + Prettier check nos arquivos staged).
 2.  Se houver erros, aplica `eslint --fix` e `prettier --write` na _working tree_ (versão não-staged) e **aborta o commit**.
 3.  O desenvolvedor revisa as correções com `git diff`, faz `git add` e tenta o commit novamente.
-4.  Se lint-staged passar, roda os **28 testes unitários** (`npm test`).
+4.  Se lint-staged passar, roda os **33 testes unitários** (`npm test`).
 
 ### Atalhos Úteis (VS Code)
 
