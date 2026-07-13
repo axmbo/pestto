@@ -295,7 +295,7 @@ fim.
 | `**São Paulo**` / `*açúcar*` | `*São Paulo*` / `_açúcar_` | — |
 | `- Item com **negrito** na lista.` | `- Item com *negrito* na lista.` | — |
 | Emoji `😊`, acentos, multilinha | inalterados | — |
-| `2**3 + 4**2` | `2*3 + 4*2` | ⚠️ não implementado[^4] |
+| `2**3 + 4**2` | `2\uFEFF*3 + 4*\uFEFF2` | — |
 | `*entre blocos*` (fora dos blocos) | `_entre blocos_` | — |
 | `**negrito duplo**` (fora dos blocos) | `*negrito duplo*` | — |
 | Bloco `js` (`bloco1()`) | inalterado | — |
@@ -325,4 +325,4 @@ Produto: **São Paulo** e _açúcar_ 😊.
 
 [^3]: Quando o clipboard contém simultaneamente um `File` (imagem) e `text/plain`, o WhatsApp Web prioriza o arquivo e abre o modal de preview, ignorando o texto. O objetivo do Pestto aqui é não descartar o `File` ao interceptar o evento — o `content.js` preserva itens `kind='file'` via `dataTransfer.items.add(file)` ao construir o evento sintético.
 
-[^4]: Caso não implementado — ver [issue #18](https://github.com/axmbo/pestto/issues/18). No estado atual, `2*3 + 4*2` é renderizado pelo WhatsApp como texto normal, diferente do esperado.
+[^4]: Caso resolvido ([issue #18](https://github.com/axmbo/pestto/issues/18)): o caractere invisível U+FEFF (ZWNBSP) é injetado entre o dígito e o asterisco nas bordas do trecho convertido para que o WhatsApp reconheça a formatação corretamente.
