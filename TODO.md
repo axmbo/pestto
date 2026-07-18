@@ -34,19 +34,13 @@ Antes de iniciar qualquer tarefa listada neste arquivo, consulte e siga estritam
 - [ ] Substituir frases complexas ou longas por strings claras e auto-explicativas (ex.: `**negrito** e *itálico*` ou `~~tachado~~ e _itálico_`).
 - [ ] Simplificar o "Fluxo 5 - Casos de Borda Consolidados", separando ou enxugando as entradas para que a validação visual seja direta e sem sobrecarga cognitiva.
 
-### 📚 2. Correção de Inconsistências na Documentação e Arquivos Legados
-
-- [ ] Corrigir a contagem total de testes automatizados em `README.md` (linha 53) e `.github/PROJECT_SUMMARY.md` (linha 112) de 33 para o número real atual (31 testes unitários na suíte Vitest).
-- [ ] Remover o arquivo legado redundante `version.js` localizado na raiz do projeto (`Pestto v0.2.4`), mantendo apenas `src/version.js`, que é o arquivo oficialmente listado no `manifest.json` e empacotado no ZIP de build.
-- [ ] Atualizar ou automatizar a sincronização de `src/version.js` durante o build local para que reflita a versão real do `package.json` (`v0.4.3`) em vez de strings defasadas (`v0.3.0`).
-
-### 🧪 3. Aprimoramento e Cobertura da Suíte de Testes Automatizados
+### 🧪 2. Aprimoramento e Cobertura da Suíte de Testes Automatizados
 
 - [ ] Remover ou unificar testes unitários redundantes em `tests/converter.test.js` (os testes das linhas 25 e 42 sobre proteção de código inline verificam cenários praticamente idênticos).
 - [ ] Adicionar cobertura para casos de borda em `tests/converter.test.js`: pontuação colada a tokens (`**negrito**!`, `(*itálico*)`), emojis adjacentes sem separação e fechamento incompleto em marcações múltiplas (`***texto**`).
 - [ ] Adicionar testes em `tests/content.test.js` para validar a robustez de `handlePaste` quando `clipboardData.getData('text/plain')` retornar string vazia ou nulo, ou quando `clipboardData.types` estiver indisponível/vazio.
 
-### 🧹 4. Auditoria de Issues, Pull Requests e Branches Stale via CLI (`gh`)
+### 🧹 3. Auditoria de Issues, Pull Requests e Branches Stale via CLI (`gh`)
 
-- [ ] Verificar pelo terminal (via `gh issue list` e `gh pr list`) se há issues abertas que já foram implementadas e integradas à `main` (ex.: confirmar o encerramento da Issue #18 referente ao ZWNBSP/`U+FEFF`).
+- [ ] Verificar pelo terminal (via `gh issue list` e `gh pr list`) se há issues abertas que já foram implementadas e integradas à `main`.
 - [ ] Realizar auditoria e poda de branches remotas obsoletas (_stale branches_) no remote `origin` (como `axmbo-patch-1`, `cherry-pick-183d6be` e resquícios do `pr-13`), mantendo o repositório limpo e restrito à branch `main` e às branches ativas de trabalho.

@@ -50,10 +50,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
 
@@ -64,13 +64,13 @@ jobs:
           npm run build
 
       - name: Upload pra Loja da Google
-        uses: Klemensas/chrome-extension-upload-action@v2
+        uses: mnao305/chrome-extension-upload@v6.0.0
         with:
-          refresh-token: ${{ secrets.REFRESH_TOKEN }}
+          extension-id: ${{ secrets.EXTENSION_ID }}
           client-id: ${{ secrets.CLIENT_ID }}
           client-secret: ${{ secrets.CLIENT_SECRET }}
-          app-id: ${{ secrets.EXTENSION_ID }}
-          file-name: 'pestto-latest.zip'
+          refresh-token: ${{ secrets.REFRESH_TOKEN }}
+          file-path: 'pestto-latest.zip'
 ```
 
 ### Como Utilizar depois de Pronto:
