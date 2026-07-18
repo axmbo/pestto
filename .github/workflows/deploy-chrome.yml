@@ -69,6 +69,7 @@ jobs:
       - name: Instalar Dependências e Buildar
         run: |
           npm ci || echo "Node modules não necessários ou cache"
+          ./scripts/generate-version.sh "${{ github.run_number }}" "${GITHUB_SHA::7}"
           npm run build
 
       - name: Upload pra Loja da Google
