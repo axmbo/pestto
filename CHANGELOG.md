@@ -8,10 +8,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Cobertura de testes e passthrough mais robusto no script de interceptação (`content.js`), prevenindo interceptação acidental de arquivos.
 - Testes de regressão para formatação de negrito, itálico e tachado em expressões com caracteres alfanuméricos contíguos (`2**3 + 4**2`) (#18).
 
 ### Corrigido
 
+- Falha no fluxo de deploy (`deploy-chrome.yml`) que omitia silenciosamente o arquivo `src/version.js` do pacote ZIP final, inviabilizando a instalação da extensão a partir da Chrome Web Store.
 - Inserção do caractere invisível `U+FEFF` (ZWNBSP) nas bordas de tokens de formatação contíguos a caracteres alfanuméricos, garantindo a correta renderização no WhatsApp sem exibir asteriscos ou marcadores soltos (#18).
 
 ## [0.4.3] - 2026-07-12
