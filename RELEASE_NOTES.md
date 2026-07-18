@@ -30,16 +30,23 @@ Copie o bloco abaixo para uma nova versao:
 ### Segurança
 
 - _Atualizacoes de dependencia, hardening, mitigacoes._
-
-### Teste Manual
-
-- _Para testar a nova versão, siga o roteiro: [tests/casos_de_teste.md](tests/casos_de_teste.md)._
-- _Se houver feature importante, atualize o roteiro antes da release._
-
-### Observações de Deploy
-
-- _Notas operacionais de release/rollout, se houver._
 ```
+
+## [0.4.4] - 2026-07-18 (Rascunho)
+
+### Resumo
+
+- Esta versão foca exclusivamente em correções de bugs críticos reportados.
+- Restaurou-se o pacote funcional na loja e o comportamento correto para textos matemáticos e programáticos.
+
+### Correções
+
+- **Falha de Instalação na Loja:** Resolvido o erro crítico (detalhes: `Não foi possível carregar src/version.js`) que corrompia a instalação do pacote baixado diretamente da Chrome Web Store.
+- **Renderização de Markdown em Expressões (#18):** Corrigido o bug em que caracteres formatadores colados junto de letras e números (ex: `2**3`, `_variavel_1`) causavam quebras de linha indevidas e deixavam restos de asteriscos visíveis no WhatsApp.
+
+### Segurança
+
+- Ampliada a validação do evento de colagem. A extensão agora ignora explicitamente anexos e cópias nativas do WhatsApp para evitar interferências indesejadas.
 
 ## [0.4.3] - 2026-07-12
 
