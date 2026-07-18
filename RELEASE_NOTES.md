@@ -32,7 +32,7 @@ Copie o bloco abaixo para uma nova versao:
 - _Atualizacoes de dependencia, hardening, mitigacoes._
 ```
 
-## [0.4.4] - 2026-07-18 (Rascunho)
+## [0.4.4] - 2026-07-18
 
 ### Resumo
 
