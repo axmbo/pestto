@@ -6,6 +6,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Nao Lancado]
 
+## [0.4.4] - 2026-07-18
+
 ### Adicionado
 
 - Cobertura de testes e passthrough mais robusto no script de interceptação (`content.js`), prevenindo interceptação acidental de arquivos.
@@ -162,7 +164,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Nome do ZIP e fluxo de build.
 - Geracao de `version.js` no pipeline.
 
-[Nao Lancado]: https://github.com/axmbo/pestto/compare/v0.4.3...HEAD
+[Nao Lancado]: https://github.com/axmbo/pestto/compare/v0.4.4...HEAD
+[0.4.4]: https://github.com/axmbo/pestto/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/axmbo/pestto/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/axmbo/pestto/compare/v0.3.0-rc.5...v0.4.2
 [0.3.0-rc.5]: https://github.com/axmbo/pestto/compare/v0.3.0-rc.4...v0.3.0-rc.5

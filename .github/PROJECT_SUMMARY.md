@@ -4,7 +4,7 @@
 
 **Pestto** é uma extensão de navegador (Chrome/Chromium) minimalista que converte automaticamente a formatação Markdown para a sintaxe nativa do WhatsApp ao colar texto no [WhatsApp Web](https://web.whatsapp.com). O nome é um trocadilho com "paste + to" e o molho pesto 🍝.
 
-- **Versão atual:** 0.4.3
+- **Versão atual:** 0.4.4
 - **Licença:** MIT
 - **Repositório:** [github.com/axmbo/pestto](https://github.com/axmbo/pestto)
 - **Chrome Web Store:** [Pestto](https://chromewebstore.google.com/detail/gkgbejhaebncdjjkmejinkdmnomcijgi)

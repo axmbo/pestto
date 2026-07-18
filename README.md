@@ -64,9 +64,9 @@ npm run test:watch  # Executa os testes e aguarda alterações (modo interativo)
 
 Este projeto utiliza um sistema híbrido para atender aos requisitos da Chrome Web Store:
 
-1.  **SemVer:** O `package.json` segue o Semantic Versioning (ex: `0.4.3-rc.1`).
+1.  **SemVer:** O `package.json` segue o Semantic Versioning (ex: `0.4.4-rc.1`).
 2.  **Chrome Version:** O manifesto usa uma versão sanitizada de 4 dígitos (`X.Y.Z.N`):
-    - Os 3 primeiros dígitos são extraídos do SemVer (ex: `0.4.3-rc.1` vira `0.4.3`).
+    - Os 3 primeiros dígitos são extraídos do SemVer (ex: `0.4.4-rc.1` vira `0.4.4`).
     - O 4º dígito é o **Build Number** (apenas em builds do CI), permitindo versões únicas na loja para cada execução do pipeline.
 
 ## 🔍 Qualidade de Código
