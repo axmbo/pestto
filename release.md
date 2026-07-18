@@ -15,7 +15,7 @@ Objetivos do processo:
 - Homologacao distribuida: `X.Y.Z-rc.N` ou `X.Y.Z-beta.N` (ex.: `0.4.3-rc.1`).
 - RC/Beta nunca vai para a loja.
 - RC/Beta e distribuida por ZIP via GitHub Release para usuarios tecnicos.
-- Para gerar RC/Beta com npm, use `npm run version:rc` ou `npm run version:beta` (nunca `npm version prerelease` sem `--preid`, pois gera versoes no formato `-0`).
+- Para gerar RC/Beta, use `npm run release:prepare prerelease rc` ou `npm run release:prepare prerelease beta`.
 
 ## Fluxo Oficial (Fim a Fim)
 
@@ -49,19 +49,24 @@ Se houver falhas, corrija e rode novamente antes de avancar.
 
 Use quando houver validacao manual por POs/usuarios-chave tecnicos.
 
-1. Gere versao de homologacao:
+1. Gere versao de homologacao abrindo uma PR com:
 
 ```bash
-npm run version:rc
+npm run release:prepare prerelease rc
 ```
 
 Para rodar homologacao Beta, use:
 
 ```bash
-npm run version:beta
+npm run release:prepare prerelease beta
 ```
 
-2. Envie commit/tag.
+2. Após fazer o merge da PR na main, volte ao terminal, puxe a main atualizada e dispare a tag:
+
+```bash
+git pull && npm run release:tag
+```
+
 3. O workflow `Publicar Release Oficial` marca automaticamente como pre-release quando a tag contem `-beta.N` ou `-rc.N`.
 4. Distribua o ZIP da release RC/Beta para homologadores.
 5. Execute o roteiro de testes manuais em `tests/casos_de_teste.md` na versão de homologação e registre os resultados na issue de release.
@@ -81,16 +86,20 @@ Observação: homologação não deve usar Chrome Web Store.
 
 Somente após aprovação da homologação:
 
-1. Bump oficial (patch/minor/major):
+1. Gere a nova versão abrindo uma PR:
 
 ```bash
-npm version patch
+npm run release:prepare patch
 ```
 
-2. Push de branch e tags:
+_(ou `minor` / `major` conforme a necessidade)_
+
+2. Após o merge da PR, vá para a main, atualize e crie a tag oficial:
 
 ```bash
-git push origin main --tags
+git checkout main
+git pull
+npm run release:tag
 ```
 
 3. Validar workflow "Publicar Release Oficial".
