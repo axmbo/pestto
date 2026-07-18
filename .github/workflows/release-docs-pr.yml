@@ -3,9 +3,6 @@ name: Gerar Docs de Release (PR)
 on:
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Versao alvo sem prefixo v (ex: 0.4.3)'
-        required: true
       base_tag:
         description: 'Tag base para comparar commits (ex: v0.4.2). Vazio usa a ultima tag.'
         required: false
@@ -52,15 +49,15 @@ jobs:
             HEAD_ARG="--head ${{ inputs.head_ref }}"
           fi
 
-          npm run release:docs -- --version "${{ inputs.version }}" $BASE_ARG $HEAD_ARG
+          npm run release:docs -- $BASE_ARG $HEAD_ARG
 
       - name: Criar PR com rascunho
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.RELEASE_DOCS_GH_TOKEN || github.token }}
-          commit-message: 'docs(release): rascunho changelog/release notes v${{ inputs.version }}'
-          branch: 'chore/release-docs-v${{ inputs.version }}'
-          title: 'docs(release): preparar notas para v${{ inputs.version }}'
+          commit-message: 'docs(release): rascunho changelog/release notes para próxima versão'
+          branch: 'chore/release-docs-unreleased'
+          title: 'docs(release): preparar notas para a próxima versão'
           body: |
             PR automática para revisão das notas de release.
 

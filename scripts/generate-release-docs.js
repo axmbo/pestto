@@ -455,12 +455,7 @@ function prependReleaseNotesSection(releaseNotes, newSection) {
 }
 
 async function main() {
-  const version = getArg('--version');
-  if (!version) {
-    throw new Error(
-      'Uso: npm run release:docs -- --version X.Y.Z [--base vX.Y.Z] [--head HEAD] [--date YYYY-MM-DD]'
-    );
-  }
+  const version = getArg('--version') || 'Nao Lancado';
 
   const baseRef = getArg('--base') || run('git describe --tags --abbrev=0');
   const headRef = getArg('--head') || 'HEAD';

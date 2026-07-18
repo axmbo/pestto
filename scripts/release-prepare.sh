@@ -24,6 +24,23 @@ BRANCH_NAME="chore/release-${NEW_VERSION}"
 # 2. Cria a branch
 git checkout -b $BRANCH_NAME
 
+# Atualiza CHANGELOG e RELEASE NOTES da versao 'Nao Lancado' para a oficial
+CLEAN_VERSION=$(node -p "require('./package.json').version")
+DATE=$(date +%Y-%m-%d)
+
+node -e "
+const fs = require('fs');
+let cl = fs.readFileSync('CHANGELOG.md', 'utf8');
+cl = cl.replace('## [Nao Lancado]', '## [Nao Lancado]\n\n## [' + '$CLEAN_VERSION' + '] - ' + '$DATE');
+fs.writeFileSync('CHANGELOG.md', cl);
+
+try {
+  let rn = fs.readFileSync('RELEASE_NOTES.md', 'utf8');
+  rn = rn.replace(/## \[Nao Lancado\].*/, '## [' + '$CLEAN_VERSION' + '] - ' + '$DATE');
+  fs.writeFileSync('RELEASE_NOTES.md', rn);
+} catch(e) {}
+"
+
 # 3. Commita as mudanças geradas pelo npm version
 git commit -am "chore(release): bump version to $NEW_VERSION"
 
