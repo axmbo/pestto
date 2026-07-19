@@ -81,3 +81,38 @@ jobs:
           refresh-token: ${{ secrets.REFRESH_TOKEN }}
           file-path: 'pestto-latest.zip'
           publish: false
+
+      - name: Gerar Texto para Copiar (Chrome Web Store)
+        run: |
+          echo "## 📝 Texto para a Descrição da Loja" >> $GITHUB_STEP_SUMMARY
+          echo "Copie o bloco abaixo e adicione na descrição da loja:" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+
+          cat << 'EOF' > generate_store_text.js
+          const fs = require('fs');
+          const pkg = require('./package.json');
+          const content = fs.readFileSync('RELEASE_NOTES.md', 'utf8');
+          const regex = new RegExp('## \\[' + pkg.version + '\\][\\s\\S]*?(?=## \\[|$)');
+          const match = content.match(regex);
+
+          if (match) {
+            let text = match[0];
+            text = text.replace(/### .*/g, '')
+                       .replace(/## \[.*\] - .*/, '')
+                       .replace(/- Release preparada automaticamente.*/g, '')
+                       .replace(/- Base de comparacao:.*/g, '')
+                       .replace(/- Para testar a nova versão.*/g, '')
+                       .replace(/- Sempre que houver feature importante.*/g, '')
+                       .replace(/- Validar pipeline de release.*/g, '')
+                       .replace(/\n{3,}/g, '\n\n')
+                       .trim();
+            
+            console.log('🚀 NOVIDADES DA VERSÃO ' + pkg.version + ':\n' + text);
+          } else {
+            console.log('Nenhuma nota encontrada em RELEASE_NOTES.md para a versão ' + pkg.version);
+          }
+          EOF
+
+          node generate_store_text.js >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          rm generate_store_text.js
